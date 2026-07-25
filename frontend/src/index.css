@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #050B14;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(11, 60, 93, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(41, 121, 255, 0.1) 0px, transparent 50%),
+      radial-gradient(at 50% 100%, rgba(0, 229, 255, 0.05) 0px, transparent 50%);
+    background-attachment: fixed;
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(5, 11, 20, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: #1E4E8C;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2979FF;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(14, 41, 75, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(30, 78, 140, 0.4);
+}
+
+.glass-panel-heavy {
+  background: rgba(9, 25, 47, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(41, 121, 255, 0.3);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
+}
+
+.text-glow-blue {
+  text-shadow: 0 0 10px rgba(41, 121, 255, 0.6);
+}
+
+.border-glow-cyan {
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.25);
+  border-color: rgba(0, 229, 255, 0.6);
+}
+
+/* Leaflet Map overrides for Dark Mode */
+.leaflet-container {
+  background: #050B14 !important;
+  font-family: 'Outfit', sans-serif !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgba(14, 41, 75, 0.95) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #1E4E8C !important;
+  border-radius: 8px !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+.leaflet-popup-tip {
+  background: rgba(14, 41, 75, 0.95) !important;
+  border: 1px solid #1E4E8C !important;
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.shimmer-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-effect::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.05) 20%,
+    rgba(255, 255, 255, 0.1) 60%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer 2s infinite;
+  content: '';
+}
