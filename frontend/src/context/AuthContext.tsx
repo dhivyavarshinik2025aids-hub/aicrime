@@ -57,8 +57,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setUser(userProfile);
       axios.defaults.headers.common['Authorization'] = `Bearer ${access_token}`;
       return true;
-    } catch (error) {
+    } catch (error: any) {
       console.error('Login failed', error);
+      if (axios.isAxiosError(error)) {
+        console.error('Login error response:', error.response);
+        console.error('Login error status:', error.response?.status);
+        console.error('Login error data:', error.response?.data);
+      }
       return false;
     }
   };
